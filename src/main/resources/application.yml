@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: form-parts-explorer
+  datasource:
+    url: ${FORM_DB_URL}
+    username: ${FORM_DB_USER}
+    password: ${FORM_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  flyway:
+    clean-disabled: true
+form:
+  access-mode:
+server:
+  address: ${FORM_SERVER_ADDRESS:127.0.0.1}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      probes:
+        enabled: false

@@ -1,0 +1,9 @@
+**/target/
+.env
+.env.*
+!.env.example
+.harness/
+.serena/
+.idea/
+.vscode/
+*.log

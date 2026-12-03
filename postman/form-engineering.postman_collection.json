@@ -1,0 +1,801 @@
+{
+  "info": {
+    "name": "FORM Engineering Catalog",
+    "_postman_id": "59f6905b-32be-4e41-83d0-9005d3bef9ae",
+    "description": "Engineering catalog v1 and an opt-in administrator draft example for the local Compose stack.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18080"
+    },
+    {
+      "key": "enableDraftWrite",
+      "value": "false"
+    }
+  ],
+  "item": [
+    {
+      "name": "Browse",
+      "item": [
+        {
+          "name": "Find the W22 family",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/families?code=w22"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Find the W22 family\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items.map((row) => row.code)).to.include('w22');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read product 12218852",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/products?family=w22&code=12218852"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read product 12218852\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items.map((row) => row.code)).to.include('12218852');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read exact configuration revision",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/configurations?product=12218852&revision=catalog-summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read exact configuration revision\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items[0].revision).to.eql('catalog-summary');",
+                  "  pm.expect(data.items[0].manufacturerRevision).to.eql(null);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Identify W22 component concepts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/components?family=w22&locale=pt-BR"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Identify W22 component concepts\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read sourced technical characteristics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/characteristics?configuration=12218852&revision=catalog-summary&kind=TECHNICAL"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read sourced technical characteristics\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  const frequency = data.items.find((row) => row.code === 'frequency');",
+                  "  pm.expect(frequency).to.include({ unit: 'Hz', source: 'w22-12218852', validationStatus: 'VERIFIED' });",
+                  "  pm.expect(frequency.valueNumber).to.eql(60);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check absence of exact dimensions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/characteristics?configuration=12218852&revision=catalog-summary&kind=DIMENSIONAL"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Check absence of exact dimensions\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items).to.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read assembly regions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/regions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read assembly regions\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read W22 catalog source",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/sources?code=w22-cat"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read W22 catalog source\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items.map((row) => row.code)).to.include('w22-cat');",
+                  "  pm.expect(data.items[0]).to.include({ documentCode: '50023622', urlDocumentCode: '50025536', revision: '36' });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read W22 document metadata",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/documents?family=w22"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read W22 document metadata\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read the three W22 frame ranges",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/frame-groups?family=w22"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read the three W22 frame ranges\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items.map((row) => row.code)).to.include.members(['w22-63-132', 'w22-160-200', 'w22-225-355']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read component classification",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/component-categories"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read component classification\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read the engineering glossary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/glossary?locale=en-US"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read the engineering glossary\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read visual references for 63–132",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/representations-2d?group=w22-63-132"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read visual references for 63\\u2013132\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read available 3D model metadata",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/models-3d"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read available 3D model metadata\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  const pilot = data.items.filter((row) => row.accessLevel === 'LOCAL_EVALUATION');",
+                  "  pm.expect(pilot.map((row) => row.code)).to.include.members(['od5-b3', 'od5-b14-ft65', 'ep02-kk-b3', 'odg5-fb30']);",
+                  "  pilot.forEach((row) => pm.expect(row.configuration).to.eql(null));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read assembly instances for the W22 configuration",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/assembly-instances?configuration=12218852&revision=catalog-summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read assembly instances for the W22 configuration\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items).to.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read geometry mappings for the W22 configuration",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/geometry-mappings?configuration=12218852&revision=catalog-summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Read geometry mappings for the W22 configuration\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items).to.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Queries and validation",
+      "item": [
+        {
+          "name": "Search a product code",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/search?q=12218852&type=product"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Search a product code\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items[0].code).to.eql('12218852');",
+                  "  pm.expect(data.items[0].type).to.eql('product');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search a Portuguese synonym",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/search?q=carca%C3%A7a%20do%20motor&locale=pt-BR&type=component"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Search a Portuguese synonym\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items[0].code).to.eql('w22-housing');",
+                  "  pm.expect(data.items[0].type).to.eql('component');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search a English synonym",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/search?q=motor%20frame&locale=en-US&type=component"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Search a English synonym\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items).to.be.an('array');",
+                  "  pm.expect(data.totalElements).to.be.at.least(data.items.length);",
+                  "  pm.expect(data.items[0].code).to.eql('w22-housing');",
+                  "  pm.expect(data.items[0].type).to.eql('component');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compare housing and rotor concepts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/comparison?components=w22-housing,w22-rotor"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Compare housing and rotor concepts\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.items.map((row) => row.component.code)).to.eql(['w22-housing', 'w22-rotor']);",
+                  "  data.items.forEach((row) => pm.expect(row.characteristics).to.be.an('array'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Show unconfirmed compatibility",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/compatibility?configuration=12218852&revision=catalog-summary&component=w22-housing"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Show unconfirmed compatibility\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.status).to.eql('UNKNOWN');",
+                  "  pm.expect(data.assertions).to.be.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an invalid page size",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, application/problem+json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/catalog/products?size=101"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Reject an invalid page size\", () => {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json');",
+                  "  pm.expect(pm.response.json().status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject an unauthenticated draft",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/characteristics",
+            "description": "A local authentication regression check with no database write.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuration\": \"12218852\",\n  \"revision\": \"catalog-summary\",\n  \"attribute\": \"frequency\",\n  \"source\": \"w22-12218852\",\n  \"locator\": \"Technical summary\",\n  \"valueNumber\": 60,\n  \"unit\": \"Hz\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Authentication required', () => {",
+                  "  pm.response.to.have.status(401);",
+                  "  pm.expect(pm.response.headers.get('WWW-Authenticate')).to.include('Basic');",
+                  "  pm.expect(pm.response.json().status).to.eql(401);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Administrative draft (disabled by default)",
+      "item": [
+        {
+          "name": "Create a review draft (opt-in, writes to local database)",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "form-admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/admin/characteristics",
+            "description": "This records a review draft and an audit entry. Use a disposable local database for this example. Set enableDraftWrite locally to true to send it. Credentials are supplied locally and must stay out of exported files. Set adminPassword as a local sensitive variable with the password for form-admin.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuration\": \"12218852\",\n  \"revision\": \"catalog-summary\",\n  \"attribute\": \"frequency\",\n  \"source\": \"w22-12218852\",\n  \"locator\": \"Technical summary\",\n  \"valueNumber\": 60,\n  \"unit\": \"Hz\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.variables.get('enableDraftWrite') !== 'true') pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"A pending draft was recorded\", () => {",
+                  "  pm.response.to.have.status(201);",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.id).to.be.a('number');",
+                  "  pm.expect(data.validationStatus).to.eql('PENDING_REVIEW');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

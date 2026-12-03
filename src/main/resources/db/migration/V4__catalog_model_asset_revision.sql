@@ -1,0 +1,1 @@
+ALTER TABLE model_3d ADD COLUMN asset_sha256 CHAR(64) NULL;
