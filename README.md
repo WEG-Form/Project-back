@@ -15,8 +15,10 @@ service's Environment page:
 | `FORM_DB_URL` | `jdbc:mysql://host:3306/database?sslMode=VERIFY_IDENTITY`, with the hostname and TLS settings from the MySQL provider. A `mysql://` URL with the same structure is also accepted. |
 | `FORM_DB_USER` | Application account for the selected MySQL schema. Flyway runs migrations at startup. |
 | `FORM_DB_PASSWORD` | Password for the application account. |
-| `FORM_CATALOG_READER_PASSWORD` | A generated 32–64 character access password for `form-reader`. Its alphabet is letters, digits, `+`, `/`, `=`, `_` and `-`. |
+| `FORM_ACCESS_MODE` | `hosted-public` for the demo, `hosted-catalog` to require the reader password, or `closed` for health checks only. |
+| `FORM_CATALOG_READER_PASSWORD` | Required for a working reader account in `hosted-catalog` mode. Use 32–64 characters from letters, digits, `+`, `/`, `=`, `_` and `-`. |
 
-Render opens authenticated catalog reads when the reader password is set.
-Use `FORM_ACCESS_MODE=closed` to close the catalog. The Blueprint describes
-only the web service and accepts the existing MySQL connection settings.
+The Render default `hosted-public` allows unauthenticated catalog GET requests.
+It filters out local-evaluation CAD metadata and keeps file downloads and admin
+writes blocked. Use a database seeded with public demo data for this mode. The
+Blueprint describes only the web service and accepts the existing MySQL connection settings.

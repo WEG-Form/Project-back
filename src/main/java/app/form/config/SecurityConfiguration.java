@@ -18,9 +18,12 @@ public class SecurityConfiguration {
         return http
                 .authorizeHttpRequests(requests -> {
                     requests.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
-                    if ("local".equalsIgnoreCase(accessMode)) {
-                        requests.requestMatchers(HttpMethod.GET, "/api/cad", "/api/cad/*/model.glb",
-                                "/api/v1/catalog/*").permitAll();
+                    boolean local = "local".equalsIgnoreCase(accessMode);
+                    if (local || "hosted-public".equals(accessMode)) {
+                        requests.requestMatchers(HttpMethod.GET, "/api/v1/catalog/*").permitAll();
+                    }
+                    if (local) {
+                        requests.requestMatchers(HttpMethod.GET, "/api/cad", "/api/cad/*/model.glb").permitAll();
                     }
                     requests.anyRequest().denyAll();
                 })

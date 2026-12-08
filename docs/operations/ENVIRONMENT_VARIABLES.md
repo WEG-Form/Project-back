@@ -20,3 +20,5 @@ Use ignored `.env` for local secrets and an approved secrets manager for shared 
 ## Access mode
 
 `FORM_ACCESS_MODE` defaults to `closed` for the Spring runtime. The local Compose file selects `local` and launches the explicitly local Nginx config. Direct image startup uses the closed Nginx config. Only exact aggregate health remains exposed by Spring in closed mode. Reserve this opt-in local mode for loopback development. Use an approved runtime, corporate authentication and TLS when designing shared ingress.
+
+Render defaults to `hosted-public` for the demonstration database seeded with public W22 data. Anonymous clients can read catalog records. CAD downloads and administrative writes remain blocked. Use `hosted-catalog` with `FORM_CATALOG_READER_PASSWORD` for the existing restricted reader mode, or `closed` for health checks only.

@@ -12,14 +12,12 @@ services:
       - key: FORM_SERVER_ADDRESS
         value: 0.0.0.0
       - key: FORM_ACCESS_MODE
-        value: hosted-catalog
+        value: hosted-public
       - key: FORM_DB_URL
         sync: false
       - key: FORM_DB_USER
         sync: false
       - key: FORM_DB_PASSWORD
-        sync: false
-      - key: FORM_CATALOG_READER_PASSWORD
         sync: false
       - key: JAVA_TOOL_OPTIONS
         value: '-XX:MaxRAMPercentage=55.0'

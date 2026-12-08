@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,9 +49,11 @@ class CatalogService {
             """;
 
     private final CatalogReadRepository read;
+    private final boolean publicDemo;
 
-    CatalogService(CatalogReadRepository read) {
+    CatalogService(CatalogReadRepository read, @Value("${form.access-mode:closed}") String accessMode) {
         this.read = read;
+        this.publicDemo = "hosted-public".equals(accessMode);
     }
 
     CatalogPage list(String route, CatalogInput input) {
@@ -60,6 +63,9 @@ class CatalogService {
         input.allow(allowed);
         Map<String, Object> parameters = new HashMap<>();
         List<String> filters = new ArrayList<>();
+        if (publicDemo && resource == CatalogResource.MODELS) {
+            filters.add("item.accessLevel = 'PUBLIC'");
+        }
         addFilters(input, resource, parameters, filters);
         String code = input.key("code", false);
         if (code != null) {

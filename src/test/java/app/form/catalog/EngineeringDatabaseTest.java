@@ -60,7 +60,7 @@ class EngineeringDatabaseTest {
     @Test
     void migrationsAreAppliedAndForeignKeysAreEnforced() {
         assertEquals(0, number("SELECT COUNT(asset_sha256) FROM model_3d"));
-        assertEquals(4, number("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IN ('1','2','3','4')"));
+        assertEquals(7, number("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IN ('1','2','3','4','5','6','7')"));
         assertThrows(DataIntegrityViolationException.class, () -> db.sql("""
                 INSERT INTO evidence (source_id, consulted_on) VALUES (0, CURRENT_DATE)
                 """).update());
@@ -81,6 +81,35 @@ class EngineeringDatabaseTest {
                 FROM configuration_revision WHERE revision = 'catalog-summary'
                 """).update());
         assertEquals(3819, check.getSQLException().getErrorCode());
+    }
+
+    @Test
+    void servesNewProductSpecificationsAndSourceLinkedPartConcepts() throws Exception {
+        mvc.perform(get(READ + "products").param("family", "w22"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(4));
+        mvc.perform(get(READ + "products"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(21));
+        mvc.perform(get(READ + "products").param("family", "w50"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(2));
+        mvc.perform(get(READ + "characteristics").param("configuration", "12981436").param("code", "power"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].valueNumber").value(800))
+                .andExpect(jsonPath("$.items[0].unit").value("kW"))
+                .andExpect(jsonPath("$.items[0].source").value("weg-sku-12981436"));
+        mvc.perform(get(READ + "characteristics").param("configuration", "12808933").param("code", "supply-rating"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.items[0].valueText").value("208–230/460 V (60 Hz) · 190–220/380–415 V (50 Hz)"));
+        mvc.perform(get(READ + "characteristics").param("configuration", "13692380").param("code", "voltage"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(2))
+                .andExpect(jsonPath("$.items[0].source").value("w22-13692380"));
+        mvc.perform(get(READ + "components").param("code", "w22-shaft-key").param("locale", "en-US"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].name").value("Shaft key"))
+                .andExpect(jsonPath("$.items[0].description").isString())
+                .andExpect(jsonPath("$.items[0].kind").value("CONCEPT"))
+                .andExpect(jsonPath("$.items[0].source").value("w22-exp"));
+        mvc.perform(get(READ + "visual-callouts").param("component", "w22-drain"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(1));
+        mvc.perform(get(READ + "part-revisions").param("component", "w22-drain"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(0));
     }
 
     @Test

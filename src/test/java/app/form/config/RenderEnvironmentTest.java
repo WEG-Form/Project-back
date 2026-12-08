@@ -18,7 +18,7 @@ class RenderEnvironmentTest {
         assertEquals("jdbc:mysql://db.example.test:3306/form?sslMode=REQUIRED",
                 environment.getProperty("FORM_DB_URL"));
         assertEquals("0.0.0.0", environment.getProperty("FORM_SERVER_ADDRESS"));
-        assertEquals("hosted-catalog", environment.getProperty("form.access-mode"));
+        assertEquals("hosted-public", environment.getProperty("form.access-mode"));
     }
 
     @Test
