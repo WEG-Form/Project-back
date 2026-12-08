@@ -4,7 +4,7 @@
 
 | Method and path | Access | Response |
 | --- | --- | --- |
-| `GET /actuator/health` | Loopback | Aggregate availability. HTTP 200 with `{"status":"UP"}` when healthy |
+| `GET /actuator/health` | Local and hosted | Aggregate availability. HTTP 200 with `{"status":"UP"}` when healthy |
 | `GET /api/cad` | Loopback | Version 1 index with active models, origin, SHA-256, measured bounds and mapped components |
 | `GET /api/cad/{id}/model.glb` | Loopback | Converted GLB served with `model/gltf-binary` and `Cache-Control: no-store, private` |
 
@@ -24,7 +24,7 @@ Each row exposes `code` and `name`. Use the code and relevant scope filters for 
 | `families` | `category` | `category` |
 | `products` | `family`, `category` | `family`, `category` |
 | `configurations` | `family`, `product`, `revision`, `status`, `group` | `product`, `family`, `frame`, `mounting`, `frameGroup`, `revision`, `manufacturerRevision`, `validationStatus` |
-| `components` | `family`, `category`, `status`, `region`, `characteristic` | `family`, `category`, `kind`, `partNumber`, `validationStatus`, evidence fields |
+| `components` | `family`, `category`, `status`, `region`, `characteristic` | `family`, `category`, optional localized `description`, `kind`, `partNumber`, `validationStatus`, evidence fields |
 | `component-aliases` | `component` | `component`, `locale`, stored alias as `name` |
 | `part-revisions` | `component`, `status` | `component`, `partRevision`, localized verified `material` if public, `validationStatus`, evidence fields |
 | `characteristics` | `configuration`, `revision`, `component`, `partRevision`, `status`, `kind`, `scope` | `kind`, scope, values, unit, tolerances, `validationStatus`, evidence fields |
@@ -40,7 +40,7 @@ Each row exposes `code` and `name`. Use the code and relevant scope filters for 
 | `assembly-instances` | `configuration`, `revision`, `component`, `region`, `status` | `assembly`, `assemblyRevision`, `component`, `partRevision`, `region`, `quantity`, configuration scope, `validationStatus`, evidence fields |
 | `geometry-mappings` | `configuration`, `revision`, `component`, `status` | `visualCallout`, `representation2d`, `model3d`, `geometryKey`, `assetRevision`, assembly scope, `validationStatus`, evidence fields |
 
-An HTTP 200 response and an empty result do not establish part fit, absence from a physical motor or applicability across revisions. The W22 frame-group visual index provides family-level concepts. The exact 12218852 assembly and separated geometry remain pending. The current four CAD pilots are separate product families and appear with `LOCAL_EVALUATION` metadata. The models list contains metadata and the foundation CAD routes continue to deliver eligible local models.
+An HTTP 200 response and an empty result do not establish part fit, absence from a physical motor or applicability across revisions. The W22 frame-group visual index provides family-level concepts. The exact 12218852 assembly and separated geometry remain pending. The public hosted catalog lists model metadata only when its access level is `PUBLIC`. The local catalog also lists `LOCAL_EVALUATION` CAD pilots and serves eligible model files through the foundation CAD routes.
 
 Characteristic rows expose flat evidence fields (`source`, `documentCode`, `documentRevision`, `document`, `page`, `locator`, `consultedOn`) along with configuration or component scope. Filter by `kind=DIMENSIONAL` to request dimensions. A row may carry `valueText` or `valueNumber`, the original `unit` and optional tolerances. Pending administrative drafts are withheld from public characteristic reads.
 

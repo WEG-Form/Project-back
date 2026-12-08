@@ -25,6 +25,7 @@ enum CatalogResource {
             """.formatted(name("c"))),
     COMPONENTS("components", "component", "family category status region characteristic", """
             SELECT c.id AS recordId, c.code, %s AS name, cc.code AS category, f.code AS family,
+                CASE WHEN :locale = 'pt-BR' THEN c.description_pt ELSE c.description_en END AS description,
                 c.kind, c.part_number AS partNumber, c.validation_status AS validationStatus, %s
             FROM component c JOIN component_category cc ON cc.id = c.category_id
             LEFT JOIN product_family f ON f.id = c.family_id
