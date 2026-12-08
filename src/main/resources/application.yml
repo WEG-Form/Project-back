@@ -18,6 +18,7 @@ form:
   access-mode:
 server:
   address: ${FORM_SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:8080}
   error:
     include-message: never
     include-stacktrace: never
