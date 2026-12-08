@@ -2,6 +2,8 @@
 
 The candidate identifier is `v0.9.0-rc.1`. It identifies the local assessment bundle. Package and API versions retain their established identifiers.
 
+The MySQL remediation is tracked in [PR #4](https://github.com/WEG-Form/Project-back/pull/4). The next local assessment candidate is `v0.9.0-rc.2` after authorized integration and successful CI on main. The security report and [image maintenance procedure](../operations/MYSQL_IMAGE_MAINTENANCE.md) record the exact build and verification inputs.
+
 | Level | State | Evidence required to advance |
 | --- | --- | --- |
 | A — Local technology | Functional local gate and recovery evidence are recorded. The runtime vulnerability gate blocks circulation of the candidate. | Review current scan results, replace the affected image or record an approved and evidenced disposition, and repeat the local gate. |
