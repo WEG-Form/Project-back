@@ -379,8 +379,8 @@ components:
     Kind:
       in: query
       name: kind
-      description: Characteristic kind
-      schema: { type: string, enum: [TECHNICAL, DIMENSIONAL] }
+      description: Use PART or CONCEPT for components and TECHNICAL or DIMENSIONAL for characteristics.
+      schema: { type: string, enum: [PART, CONCEPT, TECHNICAL, DIMENSIONAL] }
     Status:
       in: query
       name: status

@@ -60,7 +60,7 @@ class EngineeringDatabaseTest {
     @Test
     void migrationsAreAppliedAndForeignKeysAreEnforced() {
         assertEquals(0, number("SELECT COUNT(asset_sha256) FROM model_3d"));
-        assertEquals(7, number("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IN ('1','2','3','4','5','6','7')"));
+        assertEquals(8, number("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IN ('1','2','3','4','5','6','7','8')"));
         assertThrows(DataIntegrityViolationException.class, () -> db.sql("""
                 INSERT INTO evidence (source_id, consulted_on) VALUES (0, CURRENT_DATE)
                 """).update());
@@ -88,7 +88,7 @@ class EngineeringDatabaseTest {
         mvc.perform(get(READ + "products").param("family", "w22"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(4));
         mvc.perform(get(READ + "products"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(21));
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(25));
         mvc.perform(get(READ + "products").param("family", "w50"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(2));
         mvc.perform(get(READ + "characteristics").param("configuration", "12981436").param("code", "power"))
