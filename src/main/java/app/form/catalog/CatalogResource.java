@@ -23,7 +23,7 @@ enum CatalogResource {
             LEFT JOIN frame_group g ON g.id = c.frame_group_id
             WHERE rv.validation_status <> 'PENDING_REVIEW'
             """.formatted(name("c"))),
-    COMPONENTS("components", "component", "family category status region characteristic", """
+    COMPONENTS("components", "component", "family category kind status region characteristic", """
             SELECT c.id AS recordId, c.code, %s AS name, cc.code AS category, f.code AS family,
                 CASE WHEN :locale = 'pt-BR' THEN c.description_pt ELSE c.description_en END AS description,
                 c.kind, c.part_number AS partNumber, c.validation_status AS validationStatus, %s

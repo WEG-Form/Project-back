@@ -207,7 +207,8 @@ class CatalogService {
         for (String key : resource.filters) {
             String value = switch (key) {
                 case "status" -> input.option(key, null, CatalogInput.STATUS);
-                case "kind" -> input.option(key, null, Set.of("TECHNICAL", "DIMENSIONAL"));
+                case "kind" -> input.option(key, null, resource == CatalogResource.COMPONENTS
+                        ? Set.of("PART", "CONCEPT") : Set.of("TECHNICAL", "DIMENSIONAL"));
                 case "scope" -> input.option(key, null, Set.of("components"));
                 default -> input.key(key, false);
             };

@@ -12,6 +12,8 @@ Compose proxies the CAD endpoints through the same web origin. CAD reads require
 
 ## Engineering catalog v1
 
+Use `/api/v1/catalog/products?category=industrial-automation` to list control products and `/api/v1/catalog/components?kind=PART` to list physical replacement parts. The `kind=CONCEPT` filter selects family concepts. An ordering reference such as `FAN-E63` identifies the corresponding component through `components?code=FAN-E63`. A product code such as `16771964` identifies a model through `products?code=16771964` and its verified ratings through `characteristics?configuration=16771964`.
+
 The versioned catalog serves metadata and engineering assertions. The foundation CAD endpoints continue to serve the prepared local pilot models. The engineering catalog can describe a product, part or assembly instance with no visual representation. Restricted documents and assets have no download route in this API.
 
 Use `http://127.0.0.1:18080` for the local backend. Successful collection reads return `items`, `page`, `size` and `totalElements`. `page` is zero-based, from 0 to 10000. `size` ranges from 1 to 100 and defaults to 20. `locale` selects `pt-BR` (default) or `en-US`. Lists order by `code` ascending by default and also accept `sort=name` and `direction=asc|desc`. `q` accepts 1–100 characters. `code` performs exact lookup. Repeated parameters and filters unsupported by a resource return HTTP 400. An empty collection or an out-of-range page returns an empty `items` array with pagination metadata.
@@ -24,7 +26,7 @@ Each row exposes `code` and `name`. Use the code and relevant scope filters for 
 | `families` | `category` | `category` |
 | `products` | `family`, `category` | `family`, `category` |
 | `configurations` | `family`, `product`, `revision`, `status`, `group` | `product`, `family`, `frame`, `mounting`, `frameGroup`, `revision`, `manufacturerRevision`, `validationStatus` |
-| `components` | `family`, `category`, `status`, `region`, `characteristic` | `family`, `category`, optional localized `description`, `kind`, `partNumber`, `validationStatus`, evidence fields |
+| `components` | `family`, `category`, `kind`, `status`, `region`, `characteristic` | `family`, `category`, optional localized `description`, `kind`, `partNumber`, `validationStatus`, evidence fields |
 | `component-aliases` | `component` | `component`, `locale`, stored alias as `name` |
 | `part-revisions` | `component`, `status` | `component`, `partRevision`, localized verified `material` if public, `validationStatus`, evidence fields |
 | `characteristics` | `configuration`, `revision`, `component`, `partRevision`, `status`, `kind`, `scope` | `kind`, scope, values, unit, tolerances, `validationStatus`, evidence fields |

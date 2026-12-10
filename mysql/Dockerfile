@@ -16,9 +16,13 @@ RUN git clone --depth 1 --branch 1.20 https://github.com/tianon/gosu.git /src \
 FROM ${MYSQL_BASE_IMAGE}
 COPY --from=gosu-build /out/gosu /usr/local/bin/gosu
 # MySQL Shell is a separate administrative client and is not used by FORM.
+# ELSA-2026-109348 provides the fixed zstd packages for Oracle Linux 9.
 RUN microdnf remove -y mysql-shell \
     && microdnf --disablerepo='*' --enablerepo=ol9_baseos_latest \
-        --setopt=ol9_baseos_latest.gpgcheck=1 install -y libmodulemd-2.13.0-3.el9_9 \
+        --setopt=ol9_baseos_latest.gpgcheck=1 install -y \
+        libmodulemd-2.13.0-3.el9_9 libzstd-1.5.5-1.el9_9.1 zstd-1.5.5-1.el9_9.1 \
     && test "$(rpm -q --qf '%{VERSION}-%{RELEASE}' libmodulemd)" = 2.13.0-3.el9_9 \
+    && test "$(rpm -q --qf '%{VERSION}-%{RELEASE}' libzstd)" = 1.5.5-1.el9_9.1 \
+    && test "$(rpm -q --qf '%{VERSION}-%{RELEASE}' zstd)" = 1.5.5-1.el9_9.1 \
     && microdnf clean all \
     && test ! -e /usr/bin/mysqlsh
